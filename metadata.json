@@ -1,0 +1,6 @@
+{
+  "name": "Lente Texto",
+  "description": "Detecta y selecciona cualquier texto en pantalla con una burbuja flotante y reconocimiento OCR rápido en el dispositivo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

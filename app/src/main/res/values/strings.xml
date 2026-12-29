@@ -1,0 +1,158 @@
+<resources>
+    <string name="app_name">Lente Texto</string>
+
+    <!-- Navigation -->
+    <string name="nav_scanner">Escáner</string>
+    <string name="nav_history">Historial</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Hero / Status -->
+    <string name="status_active">Burbuja activa</string>
+    <string name="status_ready">Listo para escanear</string>
+    <string name="hero_title">Captura texto al instante</string>
+    <string name="hero_subtitle">OCR local ultrarrápido con selección flotante sobre cualquier app.</string>
+    <string name="btn_start_bubble">Iniciar burbuja flotante</string>
+    <string name="btn_stop_bubble">Detener burbuja flotante</string>
+    <string name="btn_scan_now">Escanear ahora</string>
+
+    <!-- Quick actions -->
+    <string name="section_quick_actions">Acciones rápidas</string>
+    <string name="action_pick_image_title">Imagen o captura</string>
+    <string name="action_pick_image_sub">Galería sin permisos</string>
+    <string name="action_scan_current_title">Probar aquí</string>
+    <string name="action_scan_current_sub">OCR en esta pantalla</string>
+
+    <!-- Permissions -->
+    <string name="section_permissions">Permisos del sistema</string>
+    <string name="perm_overlay_title">Superposición sobre apps</string>
+    <string name="perm_overlay_sub">Muestra el botón flotante sobre otras pantallas</string>
+    <string name="perm_notif_title">Notificaciones</string>
+    <string name="perm_notif_sub">Mantiene activo el servicio y ofrece acceso rápido</string>
+    <string name="perm_granted">Activo</string>
+    <string name="perm_grant">Permitir</string>
+
+    <!-- How it works -->
+    <string name="section_how_it_works">Cómo funciona</string>
+    <string name="step_one_title">Activa la burbuja flotante</string>
+    <string name="step_one_desc">Colócala en cualquier borde de tu pantalla.</string>
+    <string name="step_two_title">Toca sobre cualquier app</string>
+    <string name="step_two_desc">Detecta líneas, palabras, enlaces y teléfonos en milisegundos.</string>
+    <string name="step_three_title">Selecciona y copia</string>
+    <string name="step_three_desc">Pulsa, desliza o dibuja un recorte para copiar solo lo que necesitas.</string>
+
+    <!-- Notification -->
+    <string name="notif_channel_name">Burbuja Lente Texto</string>
+    <string name="notif_channel_desc">Control rápido del escáner de texto flotante en pantalla</string>
+    <string name="notif_title">Lente Texto activo</string>
+    <string name="notif_text">Toca la burbuja o pulsa Escanear para leer el texto en pantalla.</string>
+    <string name="notif_action_scan">Escanear</string>
+    <string name="notif_action_stop">Detener</string>
+
+    <!-- Floating bubble -->
+    <string name="bubble_cd_scan">Escanear texto en pantalla</string>
+    <string name="bubble_cd_close">Cerrar burbuja flotante</string>
+    <string name="bubble_cd_home">Abrir Lente Texto</string>
+    <string name="bubble_error_capture">No se pudo capturar la pantalla. Intenta de nuevo.</string>
+    <string name="bubble_error_no_text">No se detectó texto en esta pantalla.</string>
+
+    <!-- Selection Overlay -->
+    <string name="mode_lines">Líneas</string>
+    <string name="mode_words">Palabras</string>
+    <string name="mode_lasso">Recorte</string>
+    <string name="overlay_scanning">Detectando texto…</string>
+    <string name="overlay_no_text">No se encontró texto legible</string>
+    <string name="overlay_hint_lines">Toca o desliza sobre las líneas para seleccionar</string>
+    <string name="overlay_hint_words">Toca o desliza sobre las palabras para seleccionar</string>
+    <string name="overlay_hint_lasso">Arrastra para enmarcar el área que quieres copiar</string>
+    <string name="action_select_all">Todo</string>
+    <string name="action_clear">Limpiar</string>
+    <string name="action_copy">Copiar</string>
+    <string name="action_text_sheet">Ver texto</string>
+    <string name="action_share">Compartir</string>
+    <string name="action_close">Cerrar</string>
+    <string name="toast_copied">Texto copiado al portapapeles</string>
+    <string name="toast_copied_empty">Selecciona al menos un texto primero</string>
+    <string name="sheet_title_selected">Texto seleccionado</string>
+    <string name="sheet_title_all">Todo el texto detectado</string>
+    <string name="sheet_smart_chips">Datos rápidos detectados</string>
+    <string name="sheet_copy_all">Copiar todo</string>
+    <string name="sheet_edit_label">Puedes editar antes de copiar</string>
+
+    <!-- History -->
+    <string name="history_title">Historial local</string>
+    <string name="history_search_hint">Buscar en tus capturas…</string>
+    <string name="history_empty_title">Sin capturas todavía</string>
+    <string name="history_empty_sub">Escanea tu pantalla o elige una imagen para guardar tus fragmentos de texto aquí.</string>
+    <string name="history_clear_all">Limpiar</string>
+    <string name="history_clear_confirm_title">¿Borrar todo el historial?</string>
+    <string name="history_clear_confirm_body">Se eliminarán todos los fragmentos guardados en este dispositivo.</string>
+    <string name="history_cancel">Cancelar</string>
+    <string name="history_delete">Eliminar</string>
+    <string name="source_screen">Pantalla</string>
+    <string name="source_image">Imagen</string>
+    <string name="source_local">Prueba local</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ajustes</string>
+    <string name="settings_section_ocr">Selección y OCR</string>
+    <string name="settings_default_mode">Modo inicial de selección</string>
+    <string name="settings_join_newline">Separar fragmentos con salto de línea</string>
+    <string name="settings_join_newline_sub">Si se desactiva, se unen con un espacio</string>
+    <string name="settings_auto_close">Cerrar al copiar</string>
+    <string name="settings_auto_close_sub">Vuelve enseguida a tu aplicación anterior</string>
+    <string name="settings_save_history">Guardar en el historial</string>
+    <string name="settings_save_history_sub">Almacenamiento solo en este dispositivo</string>
+
+    <string name="settings_section_bubble">Interfaz flotante</string>
+    <string name="settings_bubble_size">Tamaño de la burbuja</string>
+    <string name="size_small">Compacto</string>
+    <string name="size_medium">Normal</string>
+    <string name="size_large">Grande</string>
+    <string name="settings_bubble_opacity">Opacidad en reposo</string>
+    <string name="settings_haptics">Vibración háptica</string>
+    <string name="settings_haptics_sub">Respuesta táctil al seleccionar y capturar</string>
+
+    <string name="settings_section_appearance">Apariencia</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_light">Claro</string>
+
+    <string name="settings_section_privacy">Privacidad y motor</string>
+    <string name="privacy_title">100% en tu dispositivo</string>
+    <string name="privacy_body">Todas las capturas se procesan localmente en memoria con reconocimiento óptico ML Kit. Ninguna imagen ni texto sale de tu teléfono.</string>
+
+    <!-- Upgrades: Quick Tile, Zoom, Smart Actions, QR, Pins/Tags, Scripts -->
+    <string name="tile_label">Escanear texto</string>
+    <string name="action_search_web">Buscar</string>
+    <string name="action_open_link">Abrir enlace</string>
+    <string name="action_call">Llamar</string>
+    <string name="action_send_email">Correo</string>
+    <string name="action_reset_zoom">Restablecer zoom</string>
+    <string name="action_zoom_in">Acercar</string>
+    <string name="action_zoom_out">Alejar</string>
+    <string name="qr_detected_label">QR detectado</string>
+    <string name="qr_banner_singular">1 código QR detectado</string>
+    <string name="qr_banner_plural">%1$d códigos QR detectados</string>
+    <string name="bubble_drop_to_close">Arrastra aquí para cerrar</string>
+
+    <string name="filter_all">Todos</string>
+    <string name="filter_pinned">Fijados</string>
+    <string name="history_pin">Fijar</string>
+    <string name="history_unpin">Desfijar</string>
+    <string name="history_tag_label">Etiqueta</string>
+    <string name="tag_none">Sin etiqueta</string>
+    <string name="tag_work">Trabajo</string>
+    <string name="tag_link">Enlace</string>
+    <string name="tag_code">Clave</string>
+    <string name="tag_note">Nota</string>
+    <string name="history_clear_unpinned_title">¿Limpiar historial?</string>
+    <string name="history_clear_unpinned_body">Los fragmentos fijados se conservarán para que no los pierdas.</string>
+    <string name="history_clear_unpinned_confirm">Borrar no fijados</string>
+
+    <string name="settings_ocr_script">Alfabeto / idioma OCR</string>
+    <string name="script_latin">Latino / Español</string>
+    <string name="script_chinese">Chino</string>
+    <string name="script_japanese">Japonés</string>
+    <string name="script_korean">Coreano</string>
+    <string name="script_devanagari">Devanagari</string>
+</resources>
