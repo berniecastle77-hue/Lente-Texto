@@ -16,28 +16,49 @@ jobs:
       - name: Obtener código fuente
         uses: actions/checkout@v4
 
-      - name: Configurar JDK 17
+      - name: Configurar JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Configurar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools"
 
-      - name: Instalar API 37 si no está disponible
+      - name: Instalar API 37.0 y Build-Tools 37.0.0
+        shell: bash
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-37" "platform-tools" || true
+          set +e
+          yes | sdkmanager --licenses > /dev/null 2>&1
+          sdkmanager --update
+          sdkmanager "platforms;android-37.0" "build-tools;37.0.0" "platform-tools"
+          if [ ! -d "$ANDROID_SDK_ROOT/platforms/android-37.0" ]; then
+            echo "Intentando instalar android-37.0 desde canal preview..."
+            sdkmanager --channel=1 "platforms;android-37.0" "build-tools;37.0.0"
+          fi
+          if [ ! -d "$ANDROID_SDK_ROOT/platforms/android-37.0" ]; then
+            echo "Intentando identificador alternativo platforms;android-37..."
+            sdkmanager "platforms;android-37" "build-tools;37.0.0" || true
+          fi
+          echo "Plataformas instaladas:"
+          ls -la "$ANDROID_SDK_ROOT/platforms" || true
+          echo "Build-tools instalados:"
+          ls -la "$ANDROID_SDK_ROOT/build-tools" || true
 
       - name: Preparar debug.keystore
+        shell: bash
         run: |
           if [ -f debug.keystore ]; then
             echo "Usando debug.keystore existente"
           elif [ -f debug.keystore.base64 ]; then
             echo "Decodificando debug.keystore.base64"
-            base64 -d debug.keystore.base64 > debug.keystore
-          else
+            if ! tr -d '\r\n ' < debug.keystore.base64 | base64 -d > debug.keystore; then
+              rm -f debug.keystore
+            fi
+          fi
+          if [ ! -s debug.keystore ]; then
             echo "Generando debug.keystore temporal"
             keytool -genkeypair -v \
               -keystore debug.keystore \
@@ -55,18 +76,14 @@ jobs:
         with:
           gradle-version: "9.3.1"
 
-      - name: Dar permisos de ejecución a gradlew
-        run: |
-          if [ -f gradlew ]; then
-            chmod +x gradlew
-          fi
-
       - name: Compilar APK Debug
+        shell: bash
         run: |
-          if [ -f gradlew ]; then
-            ./gradlew :app:assembleDebug --stacktrace
+          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+            chmod +x gradlew
+            ./gradlew :app:assembleDebug --no-configuration-cache -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" --stacktrace
           else
-            gradle :app:assembleDebug --stacktrace
+            gradle :app:assembleDebug --no-configuration-cache -Dorg.gradle.jvmargs="-Xmx3g -Dfile.encoding=UTF-8" --stacktrace
           fi
 
       - name: Subir APK como artefacto descargable
